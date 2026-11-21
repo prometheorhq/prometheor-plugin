@@ -1,8 +1,8 @@
-# Prometheor connector packages
+# Prometheor plugin packages
 
 - Owner: Prometheor
 - Product: Prometheor
-- Role: Connector SDK / marketplace packages
+- Role: Plugin / marketplace packages
 - Data classification: Public
 - Deployment: Source repository `prometheorhq/prometheor-plugin`; marketplace uploads are separate, explicit actions. No automatic deployment workflow is configured here.
 

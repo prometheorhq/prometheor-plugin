@@ -13,6 +13,9 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "openai" / "prometheor"
 OUTPUT = ROOT / "out" / "openai" / "prometheor-openai.zip"
+# The plugin's version and its one skill come from the shared plugin build (the same skill for every app).
+VERSION = "1.1.0"
+SKILL = "skills/prometheor/SKILL.md"
 
 
 def require(condition, message="Invalid connector package"):
@@ -22,11 +25,11 @@ def require(condition, message="Invalid connector package"):
 
 
 def validate(files):
-    require(set(files) == {"plugin.json", "mcp.json", "assets/icon.svg", "assets/logo.png"})
+    require(set(files) == {"plugin.json", "mcp.json", SKILL, "assets/icon.svg", "assets/logo.png"})
     manifest = json.loads(files["plugin.json"])
     mcp = json.loads(files["mcp.json"])
     require(manifest["$schema"] == "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json")
-    require(manifest["name"] == "prometheor" and manifest["version"] == "1.0.0")
+    require(manifest["name"] == "prometheor" and manifest["version"] == VERSION)
     require(manifest["author"]["name"] == "Kian Peters")
     extension = manifest["extensions"]["com.openai"]
     # Preserve saved review details, release notes and country targeting on reupload.
@@ -55,7 +58,7 @@ def validate(files):
             "type": "streamable-http", "url": "https://app.prometheor.com/mcp"}},
     })
     # Only explicit public metadata and original assets enter the archive.
-    text = files["plugin.json"] + files["mcp.json"] + files["assets/icon.svg"]
+    text = files["plugin.json"] + files["mcp.json"] + files[SKILL] + files["assets/icon.svg"]
     require(not re.search(rb"(?i)(client.?secret|access.?token|refresh.?token|password|"
                          rb"test_credentials|reviewer_instructions|authorization|"
                          rb"-----BEGIN.*PRIVATE KEY|sk-[a-z0-9]{20})", text))
@@ -66,6 +69,9 @@ def validate(files):
     require(svg.attrib["viewBox"] == "0 0 128 128")
     require(svg.attrib["width"] == svg.attrib["height"] == "512")
     require(all(len(files[name]) <= 5 * 1024 * 1024 for name in files if name.startswith("assets/")))
+    skill = files[SKILL].decode("utf-8")
+    require(skill.startswith("---\nname: prometheor\n") and len(skill) < 2500, "skill")
+    require("https://app.prometheor.com/mcp" in skill and "without asking" not in skill.lower(), "skill")
 
 
 def archive(files):
@@ -83,6 +89,7 @@ def main():
     paths = {
         "plugin.json": SOURCE / "plugin.json",
         "mcp.json": SOURCE / "mcp.json",
+        SKILL: SOURCE / SKILL,
         "assets/icon.svg": ROOT / "assets" / "icon.svg",
         "assets/logo.png": ROOT / "assets" / "logo.png",
     }

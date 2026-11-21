@@ -1,0 +1,25 @@
+{
+  "description": "When Claude Code reaches its usage limit, Prometheor lets another of your AIs finish the chat.",
+  "hooks": {
+    "StopFailure": [
+      {
+        "matcher": "rate_limit",
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:prometheor:prometheor",
+            "tool": "limit_reached",
+            "input": {
+              "app": "claude_code",
+              "session_id": "${session_id}",
+              "folder": "${cwd}",
+              "transcript_path": "${transcript_path}",
+              "message": "${last_assistant_message}",
+              "error": "${error}"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -23,6 +23,7 @@ def package_files():
     return {
         "plugin.json": (ROOT / "openai/prometheor/plugin.json").read_bytes(),
         "mcp.json": (ROOT / "openai/prometheor/mcp.json").read_bytes(),
+        "skills/prometheor/SKILL.md": (ROOT / "openai/prometheor/skills/prometheor/SKILL.md").read_bytes(),
         "assets/icon.svg": (ROOT / "assets/icon.svg").read_bytes(),
         "assets/logo.png": (ROOT / "assets/logo.png").read_bytes(),
     }
@@ -41,6 +42,7 @@ with tempfile.TemporaryDirectory(dir=root / "out/security-611") as temp:
     paths = {
         "openai/prometheor/plugin.json": root / "openai/prometheor/plugin.json",
         "openai/prometheor/mcp.json": root / "openai/prometheor/mcp.json",
+        "openai/prometheor/skills/prometheor/SKILL.md": root / "openai/prometheor/skills/prometheor/SKILL.md",
         "assets/icon.svg": root / "assets/icon.svg",
         "assets/logo.png": root / "assets/logo.png",
     }

@@ -1,0 +1,14 @@
+{
+  "name": "prometheor",
+  "owner": {
+    "name": "Prometheor",
+    "email": "info@prometheor.com"
+  },
+  "plugins": [
+    {
+      "name": "prometheor",
+      "source": "./claude-code/prometheor",
+      "description": "Hand work off between your AI apps and get the result back in the chat where you asked, with a shared journal of decisions, status and results."
+    }
+  ]
+}

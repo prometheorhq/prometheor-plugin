@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "prometheor",
-  "version": "1.0.0",
-  "description": "Hand work off between your AI apps and get the result back in the chat where you asked. A shared logbook keeps decisions, status and results together. Requires a Prometheor account; running tasks needs the Prometheor app on your Mac.",
+  "version": "1.1.0",
+  "description": "Hand work off between your AI apps and get the result back in the chat where you asked. A shared journal keeps decisions, status and results together. Requires a Prometheor account; your connected AI apps do the work in their own cloud or app.",
   "author": {
     "name": "Kian Peters",
     "email": "info@prometheor.com",
@@ -14,7 +14,7 @@
   "keywords": [
     "orchestration",
     "delegation",
-    "logbook",
+    "journal",
     "productivity"
   ],
   "extensions": {
@@ -22,13 +22,13 @@
       "interface": {
         "displayName": "Prometheor",
         "shortDescription": "Hand work off to other AIs",
-        "longDescription": "Hand work off between your AI apps and get the result back in the chat where you asked. A shared logbook keeps decisions, status and results together. Requires a Prometheor account; running tasks needs the Prometheor app on your Mac.",
+        "longDescription": "Hand work off between your AI apps and get the result back in the chat where you asked. A shared journal keeps decisions, status and results together. Requires a Prometheor account; your connected AI apps do the work in their own cloud or app.",
         "developerName": "Kian Peters",
         "category": "Productivity",
         "capabilities": [
           "Delegate tasks",
           "Track task status",
-          "Read and save logbook entries"
+          "Read and save journal entries"
         ],
         "websiteURL": "https://prometheor.com",
         "supportURL": "https://app.prometheor.com/legal/support",
