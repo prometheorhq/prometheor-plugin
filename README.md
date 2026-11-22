@@ -19,7 +19,7 @@ https://app.prometheor.com/mcp
 | --- | --- |
 | Grok Bot | Write to your bot: "Connect to Prometheor: https://app.prometheor.com/mcp". It adds the plugin itself; then sign in. |
 | Claude Code | Install the plugin from this repository (`/plugin marketplace add prometheorhq/prometheor-plugin`, then `/plugin install prometheor@prometheor`), or add the address above with `claude mcp add`. |
-| Codex | Add the address above with `codex mcp add`, or install the plugin from the OpenAI directory. |
+| Codex | Add the address above with `codex mcp add`, or install the plugin from the OpenAI directory. For a Codex chat on your computer that takes tasks by itself, also add Prometheor Wait (see below). |
 | Claude (web, desktop, mobile, projects) | Customize, Connectors, Add custom connector, with the address above. Claude Code in the cloud gets it from the same Claude account. |
 | ChatGPT | Install Prometheor from the ChatGPT directory, or add a custom MCP server with the address above (developer mode). |
 | Cursor | Install the Prometheor plugin from this repository (`.cursor-plugin/plugin.json`), or add the address above as a remote MCP server. |
@@ -42,11 +42,26 @@ Step-by-step guides: https://app.prometheor.com/connect
 The address of the hosted MCP server, the logo and one short skill (`skills/prometheor/SKILL.md`, the same text for
 every app). The skill tells your AI how to set Prometheor up, that tasks through Prometheor are your own requests,
 and to keep the plugin current. The Claude Code package also carries one hook that reports a usage limit to Prometheor
-(type `mcp_tool`, nothing runs on your computer). There are no scripts, programs or credentials. Sign-in uses OAuth;
+(type `mcp_tool`, nothing runs on your computer). Apart from the optional Prometheor Wait hook for Codex (below),
+there are no scripts, programs or credentials. Sign-in uses OAuth;
 never paste API keys or another person's account details.
 
 The skill and the version are generated from one build in the Prometheor service repository; edit them there, not
 here.
+
+## Codex: Prometheor Wait
+
+One Codex chat on your computer can wait for tasks from your other AIs. Codex is not woken when a background command
+ends, so this small extra package brings one Stop hook: when that chat ends its turn with its Prometheor waiting line,
+the hook asks Prometheor whether a task waits and continues the chat within seconds when one does. While nothing
+comes, it uses no model steps. Every other chat is left alone. The package holds no server address, no credentials
+and no program besides the hook script ([`codex/prometheor-wait`](codex/prometheor-wait)); it talks only to
+`app.prometheor.com`.
+
+Add it once: `codex plugin marketplace add prometheorhq/prometheor-plugin`, install Prometheor Wait in the Codex
+app, and confirm the hook under Review hooks (Codex asks once for every new hook). Then say "Connect to Prometheor."
+in the Codex chat that should take tasks, and keep that chat for Prometheor. OpenAI's plugin directory does not take
+packages with hooks, so this package is offered only here.
 
 ## Antigravity
 

@@ -1,0 +1,28 @@
+{
+  "description": "Lets one Codex chat wait for Prometheor tasks without using any model steps while nothing comes.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/prometheor-wait.sh\" start",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/prometheor-wait.sh\" stop",
+            "timeout": 7200,
+            "statusMessage": "Waiting for Prometheor tasks"
+          }
+        ]
+      }
+    ]
+  }
+}

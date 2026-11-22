@@ -1,0 +1,22 @@
+{
+  "name": "prometheor-wait",
+  "version": "1.0.0",
+  "description": "Lets one Codex chat on your computer wait for Prometheor tasks at no cost while nothing comes, and wakes it within seconds when one does. Needs the Prometheor plugin (https://app.prometheor.com/mcp) in the same Codex.",
+  "author": {
+    "name": "Kian Peters",
+    "email": "info@prometheor.com",
+    "url": "https://prometheor.com"
+  },
+  "homepage": "https://prometheor.com",
+  "repository": "https://github.com/prometheorhq/prometheor-plugin",
+  "license": "MIT",
+  "keywords": ["orchestration", "delegation"],
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "Prometheor Wait",
+    "shortDescription": "Codex waits for Prometheor tasks",
+    "developerName": "Kian Peters",
+    "category": "Productivity",
+    "websiteURL": "https://prometheor.com"
+  }
+}
