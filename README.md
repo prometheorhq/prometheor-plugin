@@ -19,9 +19,9 @@ https://app.prometheor.com/mcp
 | --- | --- |
 | Grok Bot | Write to your bot: "Connect to Prometheor: https://app.prometheor.com/mcp". It adds the plugin itself; then sign in. |
 | Claude Code | Install the plugin from this repository (`/plugin marketplace add prometheorhq/prometheor-plugin`, then `/plugin install prometheor@prometheor`), or add the address above with `claude mcp add`. |
-| Codex | Install the plugin from this repository (`codex plugin marketplace add prometheorhq/prometheor-plugin`, then install Prometheor): it brings the address, the skill and the wait hook in one package (see below). The OpenAI directory plugin or `codex mcp add` also work, without the hook. |
+| Codex | Install the plugin from this repository (`codex plugin marketplace add prometheorhq/prometheor-plugin`, then install Prometheor): it brings the address, the skill and the wait hook in one package (see below). `codex mcp add` with the address also works, without the hook. |
 | Claude (web, desktop, mobile, projects) | Customize, Connectors, Add custom connector, with the address above. Claude Code in the cloud gets it from the same Claude account. |
-| ChatGPT | Install Prometheor from the ChatGPT directory, or add a custom MCP server with the address above (developer mode). |
+| ChatGPT | Settings, Apps, Advanced settings: turn on Developer mode, then add a custom app with the address above. |
 | Cursor | Install the Prometheor plugin from this repository (`.cursor-plugin/plugin.json`), or add the address above as a remote MCP server. |
 | Grok (grok.com) | Connectors, New Connector, Custom, with the address above. |
 | Google Antigravity | Use the entry in [`antigravity/prometheor`](antigravity/prometheor). |
@@ -61,8 +61,7 @@ to `app.prometheor.com` and holds no credentials.
 Add it once: `codex plugin marketplace add prometheorhq/prometheor-plugin`, install Prometheor in the Codex app, sign
 in, and confirm the hook under Review hooks (Codex asks once for every new hook). Then say "Connect to Prometheor."
 in the Codex chat that should take tasks, and keep that chat for Prometheor. If you installed the older separate
-"Prometheor Wait" package, uninstall it. OpenAI's plugin directory does not take packages with hooks, so the
-directory plugin has no wait hook; a Codex chat that should take tasks by itself needs this package.
+"Prometheor Wait" package, uninstall it.
 
 ## Antigravity
 
@@ -71,7 +70,8 @@ The Google Antigravity entry lives in [`antigravity/prometheor`](antigravity/pro
 
 ## OpenAI
 
-The OpenAI submission sources are in [`openai/prometheor`](openai/prometheor).
+For now Prometheor is offered only as a custom plugin, with no store or directory listing. The OpenAI submission
+sources stay here for a later submission. They are in [`openai/prometheor`](openai/prometheor).
 Run `python3 scripts/build-openai.py` to validate the metadata and build the
 reproducible `out/openai/prometheor-openai.zip`. It contains the portable
 `plugin.json`, `mcp.json`, the skill and the unmodified original logo assets only.
