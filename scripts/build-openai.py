@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "openai" / "prometheor"
 OUTPUT = ROOT / "out" / "openai" / "prometheor-openai.zip"
 # The plugin's version and its one skill come from the shared plugin build (the same skill for every app).
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 SKILL = "skills/prometheor/SKILL.md"
 
 

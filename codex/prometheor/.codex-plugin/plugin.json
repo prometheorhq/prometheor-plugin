@@ -1,0 +1,29 @@
+{
+  "name": "prometheor",
+  "version": "1.2.0",
+  "description": "Hand work off between your AI apps and get the result back in the chat where you asked, with a shared journal of decisions, status and results.",
+  "author": {
+    "name": "Prometheor",
+    "email": "info@prometheor.com",
+    "url": "https://prometheor.com"
+  },
+  "homepage": "https://prometheor.com",
+  "repository": "https://github.com/prometheorhq/prometheor-plugin",
+  "license": "MIT",
+  "keywords": [
+    "orchestration",
+    "delegation",
+    "journal",
+    "productivity"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "Prometheor",
+    "shortDescription": "Hand work off to your other AIs",
+    "developerName": "Prometheor",
+    "category": "Productivity",
+    "websiteURL": "https://prometheor.com"
+  }
+}

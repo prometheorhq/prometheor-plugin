@@ -5,10 +5,10 @@
   },
   "plugins": [
     {
-      "name": "prometheor-wait",
+      "name": "prometheor",
       "source": {
         "source": "local",
-        "path": "./codex/prometheor-wait"
+        "path": "./codex/prometheor"
       },
       "policy": {
         "installation": "AVAILABLE",

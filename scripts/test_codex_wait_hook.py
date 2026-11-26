@@ -9,7 +9,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "codex" / "prometheor-wait"
+PACKAGE = ROOT / "codex" / "prometheor"
 HOOK = PACKAGE / "hooks" / "prometheor-wait.sh"
 LINE = "pwl1_" + "a1" * 52
 
@@ -71,14 +71,18 @@ class WaitHook(unittest.TestCase):
         self.assertIn("wait_line.end_turn_with", done.stdout)
         self.assertEqual(calls, [])
 
-    def test_package_points_at_the_hook_and_carries_no_server(self):
+    def test_one_package_carries_server_skill_and_hook(self):
         # Codex reads .codex-plugin/plugin.json; a plugin.json in the package root
         # takes precedence and hides the hooks (measured with codex-cli 0.171.0).
         manifest = json.loads((PACKAGE / ".codex-plugin" / "plugin.json").read_text())
-        self.assertEqual(manifest["name"], "prometheor-wait")
+        self.assertEqual(manifest["name"], "prometheor")
         self.assertEqual(manifest["hooks"], "./hooks/hooks.json")
+        self.assertEqual(manifest["skills"], "./skills/")
+        self.assertEqual(manifest["mcpServers"], "./.mcp.json")
         self.assertFalse((PACKAGE / "plugin.json").exists())
-        self.assertFalse((PACKAGE / "mcp.json").exists())
+        servers = json.loads((PACKAGE / ".mcp.json").read_text())["mcpServers"]
+        self.assertEqual(servers, {"prometheor": {"url": "https://app.prometheor.com/mcp"}})
+        self.assertIn("name: prometheor", (PACKAGE / "skills" / "prometheor" / "SKILL.md").read_text())
         hooks = json.loads((PACKAGE / "hooks" / "hooks.json").read_text())["hooks"]
         self.assertEqual(set(hooks), {"SessionStart", "Stop"})
         stop = hooks["Stop"][0]["hooks"][0]
@@ -88,7 +92,7 @@ class WaitHook(unittest.TestCase):
         hosts = set(re.findall(r"https?://([^/\"\s]+)", script))
         self.assertEqual(hosts, {"app.prometheor.com"})
         market = json.loads((ROOT / ".agents" / "plugins" / "marketplace.json").read_text())
-        self.assertEqual([p["source"]["path"] for p in market["plugins"]], ["./codex/prometheor-wait"])
+        self.assertEqual([p["source"]["path"] for p in market["plugins"]], ["./codex/prometheor"])
 
 
 if __name__ == "__main__":

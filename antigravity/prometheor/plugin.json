@@ -3,7 +3,7 @@
   "name": "prometheor",
   "displayName": "Prometheor",
   "description": "Hand work off from Antigravity to your other AIs. Each task runs in the real app, and the checked result comes back to this chat.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
     "Which of my AI apps can take a task right now?",

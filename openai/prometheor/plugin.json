@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "prometheor",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Hand work off between your AI apps and get the result back in the chat where you asked. A shared journal keeps decisions, status and results together. Requires a Prometheor account; your connected AI apps do the work in their own cloud or app.",
   "author": {
     "name": "Kian Peters",
