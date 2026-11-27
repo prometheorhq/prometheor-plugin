@@ -9,7 +9,7 @@ work with its own account; Prometheor never stores your sign-ins to other apps.
 
 ## Install
 
-From the Claude directory, or in Claude Code:
+In Claude Code (this package adds the usage-limit hook; the Claude directory lists the hook-free package in `claude/prometheor`):
 
 ```
 /plugin install prometheor --marketplace prometheorhq/prometheor-plugin
