@@ -21,7 +21,7 @@ https://app.prometheor.com/mcp
 | Claude Code | Install the plugin from this repository (`/plugin marketplace add prometheorhq/prometheor-plugin`, then `/plugin install prometheor@prometheor`), or add the address above with `claude mcp add`. |
 | Codex | Install the plugin from this repository (`codex plugin marketplace add prometheorhq/prometheor-plugin`, then install Prometheor): it brings the address, the skill and the wait hook in one package (see below). `codex mcp add` with the address also works, without the hook. |
 | Claude (web, desktop, mobile, projects) | Customize, Connectors, Add custom connector, with the address above. Claude Code in the cloud gets it from the same Claude account. |
-| ChatGPT | Settings, Apps, Advanced settings: turn on Developer mode, then add a custom app with the address above. |
+| ChatGPT | Plugins, search for Prometheor, Connect, then sign in. A custom app with the address above (Developer mode) also works, but on personal plans ChatGPT may give it read access only. |
 | Cursor | Install the Prometheor plugin from this repository (`.cursor-plugin/plugin.json`), or add the address above as a remote MCP server. |
 | Grok (grok.com) | Connectors, New Connector, Custom, with the address above. |
 | Google Antigravity | Use the entry in [`antigravity/prometheor`](antigravity/prometheor). |
@@ -70,11 +70,14 @@ The Google Antigravity entry lives in [`antigravity/prometheor`](antigravity/pro
 
 ## OpenAI
 
-For now Prometheor is offered only as a custom plugin, with no store or directory listing. The OpenAI submission
-sources stay here for a later submission. They are in [`openai/prometheor`](openai/prometheor).
+ChatGPT gets Prometheor from its plugin directory (owner decision, 27 Nov 2026): only a directory plugin gives
+ChatGPT write tools and lets Dots subscribe to Prometheor's wake events. Every other app keeps the custom plugin.
+The submission sources are in [`openai/prometheor`](openai/prometheor), with the normed Prometheor logo: the tile
+as `logo`, the mark alone as `composerIcon`. The directory takes no lifecycle hooks, so the Codex wait hook stays
+in the manual Codex install below.
 Run `python3 scripts/build-openai.py` to validate the metadata and build the
 reproducible `out/openai/prometheor-openai.zip`. It contains the portable
-`plugin.json`, `mcp.json`, the skill and the unmodified original logo assets only.
+`plugin.json`, `mcp.json`, the skill and the two unmodified logo files only.
 
 The package keeps the `prometheor` identity. Review credentials, test cases,
 release notes and country targeting are intentionally omitted to preserve the
