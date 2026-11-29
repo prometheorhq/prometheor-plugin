@@ -30,6 +30,11 @@ https://app.prometheor.com/mcp
 Then say once, in each Claude project, Grok Bot or Dot that should take tasks: "Connect to Prometheor." It sets up
 whatever that app can do. A normal new chat needs nothing.
 
+A Claude project also needs a cloud environment that can reach Prometheor: in the project's settings, open Cloud
+environment and choose an environment whose network access is Full, or one that lists `app.prometheor.com` under
+Allowed domains. A project with no environment chosen runs in Claude's built-in environment, which blocks
+`app.prometheor.com`; the environment's name does not matter, only its network access.
+
 Step-by-step guides: https://app.prometheor.com/connect
 
 - Your own AI apps and subscriptions do the work. Prometheor never stores your app sign-ins.
