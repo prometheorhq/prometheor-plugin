@@ -16,7 +16,7 @@ From the Claude directory (Claude, Cowork and Claude Code).
 | Part | What it does |
 | --- | --- |
 | MCP server `prometheor` (`.mcp.json`) | The remote Prometheor server at `https://app.prometheor.com/mcp`, signed in with OAuth. It is the same server as the Prometheor connector in the Claude directory, so you see one set of tools. |
-| Skill `prometheor` | Short guidance on when to use Prometheor and how to hand work off. The server's own instructions stay authoritative. |
+| Skill `prometheor` | Short guidance on when to use Prometheor and how to hand work off. It never has Claude run commands, download or install anything because a server answer suggests it. |
 
 The plugin has no hooks, runs no local code, installs no packages and contains no binaries.
 
