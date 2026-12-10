@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "openai" / "prometheor"
 OUTPUT = ROOT / "out" / "openai" / "prometheor-openai.zip"
 # The plugin's version and its one skill come from the shared plugin build (the same skill for every app).
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 SKILL = "skills/prometheor/SKILL.md"
 
 
@@ -61,7 +61,7 @@ def validate(files):
     require(not re.search(rb"(?i)(client.?secret|access.?token|refresh.?token|password|"
                          rb"test_credentials|reviewer_instructions|authorization|"
                          rb"-----BEGIN.*PRIVATE KEY|sk-[a-z0-9]{20})", text))
-    # Both images are the normed Prometheor logo (brand/prometheor-logo-final): the tile as logo, the mark alone as composer icon.
+    # Both images are the normed One icon (brand norm v2.0, one-icon-dark-512.png), unmodified.
     for name in ("assets/logo.png", "assets/icon.png"):
         png = files[name]
         require(png[:8] == b"\x89PNG\r\n\x1a\n" and png[12:16] == b"IHDR", name)

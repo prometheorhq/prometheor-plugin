@@ -2,15 +2,15 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.prometheor/prometheor",
   "description": "Your AI apps as one team: hand work between them and get results back, with a shared journal.",
-  "title": "Prometheor",
-  "version": "0.9.3",
+  "title": "One",
+  "version": "0.9.4",
   "websiteUrl": "https://prometheor.com",
   "icons": [
     {
-      "src": "https://prometheor.com/assets/prometheor-cut-icon-96.png",
+      "src": "https://raw.githubusercontent.com/prometheorhq/prometheor-plugin/main/assets/icon.png",
       "mimeType": "image/png",
       "sizes": [
-        "96x96"
+        "512x512"
       ]
     }
   ],

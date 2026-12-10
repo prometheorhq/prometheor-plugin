@@ -32,7 +32,7 @@ CLI), then authenticate as above:
 
 ## What this plugin contains
 
-Only the connection: `plugin.json`, `mcp.json` with the address `https://app.prometheor.com/mcp`, the logo and
+Only the connection: `plugin.json`, `mcp.json` with the address `https://app.prometheor.com/mcp`, the One icon and
 this README. There are no scripts, hooks, skills or credentials in it. Sign-in uses OAuth with dynamic client
 registration; never paste API keys or another person's account details.
 
@@ -52,5 +52,5 @@ Settings change by prompt or on your Prometheor account page; anything that wide
 
 ## License
 
-`plugin.json`, `mcp.json` and this README are licensed under MIT; see [LICENSE](../../LICENSE). The Prometheor
-logo, name and other brand identifiers are excluded, with rights reserved. The hosted service is not included.
+`plugin.json`, `mcp.json` and this README are licensed under MIT; see [LICENSE](../../LICENSE). The One icon,
+the Prometheor and One names and other brand identifiers are excluded, with rights reserved. The hosted service is not included.

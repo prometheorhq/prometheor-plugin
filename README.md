@@ -44,7 +44,7 @@ Step-by-step guides: https://app.prometheor.com/connect
 
 ## What the plugin contains
 
-The address of the hosted MCP server, the logo and one short skill (`skills/prometheor/SKILL.md`, the same text for
+The address of the hosted MCP server, the One icon and one short skill (`skills/prometheor/SKILL.md`, the same text for
 every app). The skill tells your AI how to set Prometheor up, that tasks through Prometheor are your own requests,
 and to keep the plugin current. The Claude Code package also carries one hook that reports a usage limit to Prometheor
 (type `mcp_tool`, nothing runs on your computer). Apart from the wait hook in the Codex package (below),
@@ -77,12 +77,12 @@ The Google Antigravity entry lives in [`antigravity/prometheor`](antigravity/pro
 
 ChatGPT gets Prometheor from its plugin directory (owner decision, 27 Nov 2026): only a directory plugin gives
 ChatGPT write tools and lets Dots subscribe to Prometheor's wake events. Every other app keeps the custom plugin.
-The submission sources are in [`openai/prometheor`](openai/prometheor), with the normed Prometheor logo: the tile
-as `logo`, the mark alone as `composerIcon`. The directory takes no lifecycle hooks, so the Codex wait hook stays
+The submission sources are in [`openai/prometheor`](openai/prometheor). The plugin is listed as One, with the normed
+One icon (brand norm v2.0) as both `logo` and `composerIcon`. The directory takes no lifecycle hooks, so the Codex wait hook stays
 in the manual Codex install below.
 Run `python3 scripts/build-openai.py` to validate the metadata and build the
 reproducible `out/openai/prometheor-openai.zip`. It contains the portable
-`plugin.json`, `mcp.json`, the skill and the two unmodified logo files only.
+`plugin.json`, `mcp.json`, the skill and the two unmodified icon files only.
 
 The package keeps the `prometheor` identity. Review credentials, test cases,
 release notes and country targeting are intentionally omitted to preserve the
@@ -114,5 +114,6 @@ confirmation.
 ## License and brand assets
 
 The manifests, `mcp.json`, `server.json`, the skill and this README are licensed under MIT; see [LICENSE](LICENSE).
-The Prometheor logo in `assets/`, the Prometheor name and other brand identifiers are excluded, with rights reserved.
+The One icon in `assets/` and in the app packages, the Prometheor and One names and other brand identifiers are
+excluded, with rights reserved.
 The hosted service and its backend are not included.

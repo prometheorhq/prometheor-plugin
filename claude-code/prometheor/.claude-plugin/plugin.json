@@ -1,7 +1,7 @@
 {
   "name": "prometheor",
-  "displayName": "Prometheor",
-  "version": "1.2.1",
+  "displayName": "One",
+  "version": "1.2.2",
   "description": "Hand work off between your AI apps and get the result back in the chat where you asked, with a shared journal of decisions, status and results.",
   "author": {
     "name": "Prometheor",
