@@ -77,7 +77,7 @@ The Google Antigravity entry lives in [`antigravity/prometheor`](antigravity/pro
 
 ChatGPT gets Prometheor from its plugin directory (owner decision, 27 Nov 2026): only a directory plugin gives
 ChatGPT write tools and lets Dots subscribe to Prometheor's wake events. Every other app keeps the custom plugin.
-The submission sources are in [`openai/prometheor`](openai/prometheor). The plugin is listed as One, with the normed
+The submission sources are in [`openai/prometheor`](openai/prometheor). The plugin is listed as Prometheor One, with the normed
 One icon (brand norm v2.0) as both `logo` and `composerIcon`. The directory takes no lifecycle hooks, so the Codex wait hook stays
 in the manual Codex install below.
 Run `python3 scripts/build-openai.py` to validate the metadata and build the

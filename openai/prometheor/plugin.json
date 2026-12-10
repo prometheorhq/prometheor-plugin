@@ -20,7 +20,7 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "One",
+        "displayName": "Prometheor One",
         "shortDescription": "AIs working together",
         "longDescription": "Hand work off between your AI apps and get the result back in the chat where you asked. A shared journal keeps decisions, status and results together. Requires a Prometheor account; your connected AI apps do the work in their own cloud or app.",
         "developerName": "Kian Peters",

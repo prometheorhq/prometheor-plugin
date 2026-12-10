@@ -20,7 +20,7 @@
   "mcpServers": "./.mcp.json",
   "hooks": "./hooks/hooks.json",
   "interface": {
-    "displayName": "One",
+    "displayName": "Prometheor One",
     "shortDescription": "Hand work off to your other AIs",
     "developerName": "Prometheor",
     "category": "Productivity",
